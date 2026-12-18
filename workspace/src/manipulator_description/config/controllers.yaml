@@ -1,0 +1,43 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    use_sim_time: true
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+arm_controller:
+  ros__parameters:
+    joints: [joint1, joint2, joint3, joint4, joint5]
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    allow_nonzero_velocity_at_trajectory_end: true
+    constraints:
+      goal_time: 0.0
+      stopped_velocity_tolerance: 0.0
+
+# One logical DOF, eight physical joints (parallelogram linkage).
+# Do not command this directly: use /gripper/command (std_msgs/Float64, 0=closed .. 1=open).
+gripper_controller:
+  ros__parameters:
+    joints:
+      - gear1_joint
+      - gear2_joint
+      - jaw1_joint
+      - jaw2_joint
+      - jaw1link1_joint
+      - jaw1link2_joint
+      - jaw2link1_joint
+      - jaw2link2_joint
+    command_interfaces: [position]
+    state_interfaces: [position, velocity]
+    allow_nonzero_velocity_at_trajectory_end: true
+    constraints:
+      goal_time: 0.0
+      stopped_velocity_tolerance: 0.0

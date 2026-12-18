@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!-- ros2_control + Gazebo (gz_ros2_control) hardware interface. Included only when sim:=true. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="cmd_joint" params="name">
+    <joint name="${name}">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="manipulator_ros2_control">
+    <ros2_control name="GazeboSimSystem" type="system">
+      <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      </hardware>
+      <!-- arm: 5 DOF -->
+      <xacro:cmd_joint name="joint1"/>
+      <xacro:cmd_joint name="joint2"/>
+      <xacro:cmd_joint name="joint3"/>
+      <xacro:cmd_joint name="joint4"/>
+      <xacro:cmd_joint name="joint5"/>
+      <!-- gripper: 1 DOF realised by 8 coupled joints (driven by gripper_command.py) -->
+      <xacro:cmd_joint name="gear1joint1"/>
+      <xacro:cmd_joint name="gear2joint1"/>
+      <xacro:cmd_joint name="jaw1joint1"/>
+      <xacro:cmd_joint name="jaw2joint1"/>
+      <xacro:cmd_joint name="jaw1link1joint1"/>
+      <xacro:cmd_joint name="jaw1link2joint1"/>
+      <xacro:cmd_joint name="jaw2link1joint1"/>
+      <xacro:cmd_joint name="jaw2link2joint1"/>
+    </ros2_control>
+
+    <gazebo>
+      <plugin filename="gz_ros2_control-system"
+              name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(find manipulator_description)/config/controllers.yaml</parameters>
+      </plugin>
+    </gazebo>
+  </xacro:macro>
+
+</robot>

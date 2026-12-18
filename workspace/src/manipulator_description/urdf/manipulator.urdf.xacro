@@ -1,0 +1,481 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="manipulator" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- sim:=false -> RViz (gripper joints use <mimic>); sim:=true -> Gazebo + ros2_control -->
+  <xacro:arg name="sim" default="false"/>
+  <xacro:macro name="sim_mimic" params="mult offset:=0">
+    <xacro:unless value="$(arg sim)">
+      <mimic joint="gear1_joint" multiplier="${mult}" offset="${offset}" />
+    </xacro:unless>
+  </xacro:macro>
+  <xacro:macro name="pos_joint" params="name">
+    <joint name="${name}">
+      <command_interface name="position" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+  </xacro:macro>
+  <link name="world" />
+  <joint name="world_to_base" type="fixed">
+    <origin xyz="0 0 0" rpy="1.5707963 0 1.5707963" />
+    <parent link="world" />
+    <child link="base_link" />
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0018385 0.014455 -2.1999E-10" rpy="0 0 0" />
+      <mass value="0.23899" />
+      <inertia ixx="0.00017217" ixy="-1.2238E-06" ixz="4.0073E-14" iyy="0.00030498" iyz="4.9117E-13" izz="0.00018692" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/base_link.STL" />
+      </geometry>
+      <material name="mat_base_link">
+        <color rgba="0.25098 0.25098 0.25098 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link1">
+    <inertial>
+      <origin xyz="0.013041174280915 0.0234152779322144 -7.48506458873939E-08" rpy="0 0 0" />
+      <mass value="0.132524263458262" />
+      <inertia ixx="8.95024334130656E-05" ixy="-8.30155332094156E-06" ixz="2.96635067265955E-10" iyy="8.19634285185809E-05" iyz="7.05090979139138E-11" izz="8.22772152330255E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/link1.STL" />
+      </geometry>
+      <material name="mat_link1">
+        <color rgba="0.25098 0.25098 0.25098 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link2">
+    <inertial>
+      <origin xyz="-0.010815387802272 0.0699999758824996 3.58181547041212E-08" rpy="0 0 0" />
+      <mass value="0.157378877873909" />
+      <inertia ixx="0.000473165438435321" ixy="9.31206741622152E-12" ixz="-1.93075998216705E-11" iyy="3.42108166494412E-05" iyz="1.06781460882923E-10" izz="0.000453870674694918" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/link2.STL" />
+      </geometry>
+      <material name="mat_link2">
+        <color rgba="0.25098 0.25098 0.25098 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link3">
+    <inertial>
+      <origin xyz="0.0158155720216374 0.0283898256332717 -4.34012293288788E-05" rpy="0 0 0" />
+      <mass value="0.128616973839568" />
+      <inertia ixx="0.000127769345660485" ixy="-1.08837840911973E-06" ixz="1.21193690771182E-08" iyy="2.92869747512024E-05" iyz="2.18250314190542E-07" izz="0.000117846993163244" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/link3.STL" />
+      </geometry>
+      <material name="mat_link3">
+        <color rgba="0.25098 0.25098 0.25098 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link4">
+    <inertial>
+      <origin xyz="-0.00120886863477253 0.0171101767262781 -0.00516183733299833" rpy="0 0 0" />
+      <mass value="0.0257956264924616" />
+      <inertia ixx="5.90444103661103E-06" ixy="2.17941879891303E-07" ixz="4.55890959590287E-09" iyy="2.96901621383359E-06" iyz="1.30585494162221E-08" izz="5.15648064517853E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/link4.STL" />
+      </geometry>
+      <material name="mat_link4">
+        <color rgba="0.25098 0.25098 0.25098 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="link5">
+    <inertial>
+      <origin xyz="0.00791905888106201 0.0266391461421656 -0.00276830162694717" rpy="0 0 0" />
+      <mass value="0.02475945963529" />
+      <inertia ixx="6.09264379315588E-06" ixy="-5.77028775731879E-07" ixz="6.04910721431109E-08" iyy="3.43953491882198E-06" iyz="8.93930210130374E-07" izz="7.42949262607498E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/link5.STL" />
+      </geometry>
+      <material name="mat_link5">
+        <color rgba="0.25098 0.25098 0.25098 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/link5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gear1">
+    <inertial>
+      <origin xyz="0.0045459117356508 0.0033058250862773 0.000291806535449418" rpy="0 0 0" />
+      <mass value="0.00422078468704279" />
+      <inertia ixx="2.50396865000771E-07" ixy="-1.86771803550939E-07" ixz="-1.57210582344669E-10" iyy="5.00794303665635E-07" iyz="-1.14324852122991E-10" izz="7.26001720418594E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/gear1.STL" />
+      </geometry>
+      <material name="mat_gear1">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/gear1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="jaw1">
+    <inertial>
+      <origin xyz="-0.00649605881450284 0.0262871466515934 0.00524997241273109" rpy="0 0 0" />
+      <mass value="0.00721691180575104" />
+      <inertia ixx="2.22882344994086E-06" ixy="3.48028192136941E-07" ixz="-2.28497007956397E-11" iyy="2.01701620180339E-07" iyz="1.71758459060967E-12" izz="2.29791437055116E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/jaw1.STL" />
+      </geometry>
+      <material name="mat_jaw1">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/jaw1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gear2">
+    <inertial>
+      <origin xyz="-0.00456547489396337 0.00332819363478609 -0.003" rpy="0 0 0" />
+      <mass value="0.00425680693653615" />
+      <inertia ixx="2.50147946244783E-07" ixy="1.85523811188615E-07" ixz="-5.49836888612902E-22" iyy="4.98916627010941E-07" iyz="1.95963100497375E-22" izz="7.23523731636507E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/gear2.STL" />
+      </geometry>
+      <material name="mat_gear2">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/gear2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="jaw2">
+    <inertial>
+      <origin xyz="0.00649605881439002 0.0262871466516213 0.00525002758726893" rpy="0 0 0" />
+      <mass value="0.00721691180575102" />
+      <inertia ixx="2.22882344994384E-06" ixy="-3.48028192128239E-07" ixz="-2.28497007948068E-11" iyy="2.01701620177349E-07" iyz="-1.71758458992045E-12" izz="2.29791437055115E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/jaw2.STL" />
+      </geometry>
+      <material name="mat_jaw2">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/jaw2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="jaw1link1">
+    <inertial>
+      <origin xyz="0.0134028193377818 0.00778552720108161 -0.00199999999999998" rpy="0 0 0" />
+      <mass value="0.000866020858577895" />
+      <inertia ixx="3.14096990342271E-08" ixy="-4.7326939902077E-08" ixz="-9.9679273666287E-23" iyy="8.53916171943627E-08" iyz="-5.58718990114698E-23" izz="1.14491927272382E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/jaw1link1.STL" />
+      </geometry>
+      <material name="mat_jaw1link1">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/jaw1link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="jaw1link2">
+    <inertial>
+      <origin xyz="0.0134028193377818 0.00778552720108155 0.002" rpy="0 0 0" />
+      <mass value="0.000866020858577895" />
+      <inertia ixx="3.14096990342271E-08" ixy="-4.7326939902077E-08" ixz="-1.09047373520992E-22" iyy="8.53916171943627E-08" iyz="-6.22517555064037E-23" izz="1.14491927272382E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/jaw1link2.STL" />
+      </geometry>
+      <material name="mat_jaw1link2">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/jaw1link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="jaw2link1">
+    <inertial>
+      <origin xyz="-0.0134028193378252 0.00778552720100689 -0.00200000000000002" rpy="0 0 0" />
+      <mass value="0.000866020858577897" />
+      <inertia ixx="3.14096990336996E-08" ixy="4.73269399017761E-08" ixz="-9.39171312427416E-23" iyy="8.53916171948902E-08" iyz="5.33094303417451E-23" izz="1.14491927272382E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/jaw2link1.STL" />
+      </geometry>
+      <material name="mat_jaw2link1">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/jaw2link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="jaw2link2">
+    <inertial>
+      <origin xyz="-0.0134028193378252 0.00778552720100695 0.00199999999999999" rpy="0 0 0" />
+      <mass value="0.000866020858577895" />
+      <inertia ixx="3.14096990336996E-08" ixy="4.73269399017761E-08" ixz="-7.63937899899485E-23" iyy="8.53916171948901E-08" iyz="4.31695270787655E-23" izz="1.14491927272382E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/jaw2link2.STL" />
+      </geometry>
+      <material name="mat_jaw2link2">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://manipulator_description/meshes/jaw2link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="end1" />
+  <link name="end2" />
+  <joint name="joint1" type="revolute">
+    <origin xyz="0 0.05 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="link1" />
+    <axis xyz="0 1 0" />
+    <limit lower="-6.28318" upper="6.28318" effort="1.0" velocity="3.0" />
+    <dynamics damping="0.02" friction="0.005" />
+  </joint>
+  <joint name="joint2" type="revolute">
+    <origin xyz="0.00175 0.04355 0" rpy="0 0 0" />
+    <parent link="link1" />
+    <child link="link2" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.74533" upper="1.74533" effort="1.0" velocity="3.0" />
+    <dynamics damping="0.02" friction="0.005" />
+  </joint>
+  <joint name="joint3" type="revolute">
+    <origin xyz="0 0.14 0" rpy="0 0 0" />
+    <parent link="link2" />
+    <child link="link3" />
+    <axis xyz="1 0 0" />
+    <limit lower="-2.53073" upper="2.53073" effort="1.0" velocity="3.0" />
+    <dynamics damping="0.02" friction="0.005" />
+  </joint>
+  <joint name="joint4" type="revolute">
+    <origin xyz="0.012554 0.1063 0.0051" rpy="0 0 0" />
+    <parent link="link3" />
+    <child link="link4" />
+    <axis xyz="0 1 0" />
+    <limit lower="-6.28318" upper="6.28318" effort="0.18" velocity="3.0" />
+    <dynamics damping="0.01" friction="0.005" />
+  </joint>
+  <joint name="joint5" type="revolute">
+    <origin xyz="-0.01515 0.0251 -0.0051" rpy="0 0 0" />
+    <parent link="link4" />
+    <child link="link5" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57079" upper="1.57079" effort="0.18" velocity="3.0" />
+    <dynamics damping="0.01" friction="0.005" />
+  </joint>
+  <joint name="gear1_joint" type="revolute">
+    <origin xyz="0.01945 0.0302 -0.015435" rpy="0 0 0" />
+    <parent link="link5" />
+    <child link="gear1" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.52359" upper="0.99483" effort="0.18" velocity="2.0" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="jaw1_joint" type="revolute">
+    <origin xyz="0.02663 0.015375 0.0033" rpy="0 0 0" />
+    <parent link="gear1" />
+    <child link="jaw1" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.99483" upper="0.52359" effort="0.18" velocity="2.0" />
+    <xacro:sim_mimic mult="-1" />
+    <dynamics damping="0.0001" friction="0" />
+  </joint>
+  <joint name="gear2_joint" type="revolute">
+    <origin xyz="-0.00745 0.0302 -0.012135" rpy="0 0 0" />
+    <parent link="link5" />
+    <child link="gear2" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.99483" upper="0.52359" effort="0.18" velocity="2.0" />
+    <xacro:sim_mimic mult="-1" />
+    <dynamics damping="0.0001" friction="0" />
+  </joint>
+  <joint name="jaw2_joint" type="revolute">
+    <origin xyz="-0.02663 0.015375 0" rpy="0 0 0" />
+    <parent link="gear2" />
+    <child link="jaw2" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.52359" upper="0.99483" effort="0.18" velocity="2.0" />
+    <xacro:sim_mimic mult="1" />
+    <dynamics damping="0.0001" friction="0" />
+  </joint>
+  <joint name="jaw1link1_joint" type="revolute">
+    <origin xyz="0.01055 0.0502 -0.012135" rpy="0 0 0" />
+    <parent link="link5" />
+    <child link="jaw1link1" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.52359" upper="0.99483" effort="0.18" velocity="2.0" />
+    <xacro:sim_mimic mult="1" />
+    <dynamics damping="0.0001" friction="0" />
+  </joint>
+  <joint name="jaw1link2_joint" type="revolute">
+    <origin xyz="0.01055 0.0502 -0.0016347" rpy="0 0 0" />
+    <parent link="link5" />
+    <child link="jaw1link2" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.52359" upper="0.99483" effort="0.18" velocity="2.0" />
+    <xacro:sim_mimic mult="1" />
+    <dynamics damping="0.0001" friction="0" />
+  </joint>
+  <joint name="jaw2link1_joint" type="revolute">
+    <origin xyz="0.00145 0.0502 -0.012135" rpy="0 0 0" />
+    <parent link="link5" />
+    <child link="jaw2link1" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.99483" upper="0.52359" effort="0.18" velocity="2.0" />
+    <xacro:sim_mimic mult="-1" />
+    <dynamics damping="0.0001" friction="0" />
+  </joint>
+  <joint name="jaw2link2_joint" type="revolute">
+    <origin xyz="0.00145 0.0502 -0.0016347" rpy="0 0 0" />
+    <parent link="link5" />
+    <child link="jaw2link2" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.99483" upper="0.52359" effort="0.18" velocity="2.0" />
+    <xacro:sim_mimic mult="-1" />
+    <dynamics damping="0.0001" friction="0" />
+  </joint>
+  <joint name="end1_joint" type="fixed">
+    <origin xyz="0.006 0.0572 -0.0068847" rpy="0 0 0" />
+    <parent link="link5" />
+    <child link="end1" />
+  </joint>
+  <joint name="end2_joint" type="fixed">
+    <origin xyz="-0.012228 0.037993 0.00525" rpy="0 0 0" />
+    <parent link="jaw1" />
+    <child link="end2" />
+  </joint>
+  <xacro:if value="$(arg sim)">
+    <ros2_control name="GazeboSimSystem" type="system">
+      <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      </hardware>
+      <xacro:pos_joint name="joint1" />
+      <xacro:pos_joint name="joint2" />
+      <xacro:pos_joint name="joint3" />
+      <xacro:pos_joint name="joint4" />
+      <xacro:pos_joint name="joint5" />
+      <xacro:pos_joint name="gear1_joint" />
+      <xacro:pos_joint name="jaw1_joint" />
+      <xacro:pos_joint name="gear2_joint" />
+      <xacro:pos_joint name="jaw2_joint" />
+      <xacro:pos_joint name="jaw1link1_joint" />
+      <xacro:pos_joint name="jaw1link2_joint" />
+      <xacro:pos_joint name="jaw2link1_joint" />
+      <xacro:pos_joint name="jaw2link2_joint" />
+    </ros2_control>
+    <gazebo>
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(find manipulator_description)/config/controllers.yaml</parameters>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+</robot>
